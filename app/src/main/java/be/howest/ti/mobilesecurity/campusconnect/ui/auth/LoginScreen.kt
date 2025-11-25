@@ -1,7 +1,7 @@
-// File: .../ui/auth/LoginScreen.kt
+
 package be.howest.ti.mobilesecurity.campusconnect.ui.auth
 
-// Make sure you have all these imports
+
 import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -12,7 +12,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults // <-- NEW/CORRECT IMPORT
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -28,9 +28,7 @@ import androidx.compose.ui.unit.dp
 import be.howest.ti.mobilesecurity.campusconnect.R
 import be.howest.ti.mobilesecurity.campusconnect.core.RootDetector
 
-/**
- * Your Login Screen with enhanced UI. (And bug fixes!)
- */
+
 @OptIn(ExperimentalMaterial3Api::class) // Still needed for OutlinedTextField
 @Composable
 fun LoginScreen(
@@ -75,6 +73,11 @@ fun LoginScreen(
             )
         )
         Spacer(modifier = Modifier.height(32.dp))
+
+        Text(
+            "Enter your student username and password",
+             modifier = Modifier.padding(bottom = 8.dp)
+        )
 
         // --- Username TextField ---
         OutlinedTextField(
@@ -145,18 +148,14 @@ fun LoginScreen(
     }
 }
 
-/**
- * VULNERABILITY #1: Hardcoded Credentials (for Frida bypass)
- */
+
 private fun checkCredentials(user: String, pass: String): Boolean {
     val validUser = "admin"
-    val validPass = "password123"
+    val validPass = "password"
     return user == validUser && pass == validPass
 }
 
-/**
- * VULNERABILITY #2: Unsafe Credential Storage
- */
+
 private fun saveCredentialsUnsafely(context: Context, user: String, pass: String) {
     val prefs = context.getSharedPreferences("UserData", Context.MODE_PRIVATE)
     with(prefs.edit()) {
