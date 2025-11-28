@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.ksp)
     id("androidx.room")
     id("com.google.dagger.hilt.android")
 }
@@ -47,6 +47,15 @@ android {
     }
 }
 
+// Ajout: forcer l'affichage des détails des API dépréciées lors de la compilation Java
+// Ceci ajoute `-Xlint:deprecation` à toutes les tâches JavaCompile du module app.
+// NOTE: changer à `-Xlint:-deprecation` pour ignorer les warnings si vous préférez ne pas les voir.
+tasks.withType<JavaCompile>().configureEach {
+    // conserve les autres args si déjà présents
+    // Désactive les warnings de dépréciation (utilisé pour éviter les avertissements provenant du code généré par Hilt).
+    options.compilerArgs.add("-Xlint:-deprecation")
+}
+
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -57,6 +66,18 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    // Navigation Compose
+    implementation("androidx.navigation:navigation-compose:2.7.6")
+
+    // Networking: Retrofit + Moshi + OkHttp
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-moshi:2.9.0")
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+    implementation("com.squareup.moshi:moshi:1.15.0")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.0")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -66,16 +87,22 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     //room dependencies
-    val roomVersion = "2.8.3"
-
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
-    testImplementation("androidx.room:room-testing:$roomVersion")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    testImplementation(libs.androidx.room.testing)
 
     //Hilt for DI dependencies
-    implementation("com.google.dagger:hilt-android:2.57.1")
-    ksp("com.google.dagger:hilt-android-compiler:2.57.1")
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.compose)
 
-    implementation("androidx.security:security-crypto:1.0.0")
+    // Test dependencies
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.lifecycle.runtime.testing)
+    testImplementation(libs.coroutines.test)
+
+    //for image
+    implementation("io.coil-kt:coil-compose:2.4.0")
 }
