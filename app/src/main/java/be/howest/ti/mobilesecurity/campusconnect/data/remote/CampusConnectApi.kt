@@ -2,6 +2,10 @@ package be.howest.ti.mobilesecurity.campusconnect.data.remote
 
 
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinRequest
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinResponse
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginRequest
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -41,8 +45,8 @@ interface CampusConnectApi {
      * No authentication required for this endpoint.
      */
 
-//    @POST("auth/login")
-//    suspend fun login(@Body request: LoginRequest): LoginResponse
+    @POST("auth/login")
+    suspend fun login(@Body request: LoginRequest): LoginResponse
 
     /**
      * Register new user endpoint - creates account and returns user info.
@@ -52,8 +56,8 @@ interface CampusConnectApi {
      * Response 201: { "id": 1, "name": "John Doe", "email": "user@example.com" }
      * Response 400: Missing fields
      */
-//    @POST("auth/register")
-//    suspend fun register(@Body request: be.howest.ti.mobilesecurity.campusconnect.data.dto.RegisterRequest): be.howest.ti.mobilesecurity.campusconnect.data.dto.RegisterResponse
+    @POST("auth/register")
+    suspend fun register(@Body request: be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.RegisterRequest): be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.RegisterResponse
 
     /**
      * Get authenticated user information
@@ -63,8 +67,8 @@ interface CampusConnectApi {
      * Response 200: { "id": 1, "name": "John Doe", "email": "user@example.com" }
      * Response 401: Invalid or missing token
      */
-//    @GET("auth/user")
-//    suspend fun getAuthenticatedUser(): be.howest.ti.mobilesecurity.campusconnect.data.dto.User
+    @GET("auth/user")
+    suspend fun getAuthenticatedUser(): be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.User
 
     /**
      * Get user details by ID
@@ -73,8 +77,8 @@ interface CampusConnectApi {
      * Response 200: User object with joined events
      * Response 404: User not found
      */
-//    @GET("user/{user_id}")
-//    suspend fun getUserById(@Path("user_id") userId: Int): be.howest.ti.mobilesecurity.campusconnect.data.dto.User
+    @GET("user/{user_id}")
+    suspend fun getUserById(@Path("user_id") userId: Int): be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.User
 
     // ============================================
     // EVENTS ENDPOINTS
@@ -121,7 +125,7 @@ interface CampusConnectApi {
      * matches the userId in the request body, or remove userId from request
      * and derive it from the JWT token on the server side.
      */
-//    @POST("events/join")
-//    suspend fun joinEvent(@Body request: JoinRequest): JoinResponse
+    @POST("events/join")
+    suspend fun joinEvent(@Body request: JoinRequest): JoinResponse
 }
 

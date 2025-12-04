@@ -15,7 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import be.howest.ti.mobilesecurity.campusconnect.presentation.EventsViewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -36,6 +36,14 @@ fun EventsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
+    val joinSuccess = viewModel.joinSuccess.collectAsState()
+
+    // Show success message when event is joined
+    LaunchedEffect(joinSuccess.value) {
+        joinSuccess.value?.let { message ->
+            snackbarHostState.showSnackbar(message)
+        }
+    }
 
     // Show error in Snackbar
     LaunchedEffect(uiState.error) {

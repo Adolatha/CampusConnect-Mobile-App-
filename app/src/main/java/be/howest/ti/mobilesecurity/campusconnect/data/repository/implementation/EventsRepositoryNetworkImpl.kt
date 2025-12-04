@@ -1,9 +1,14 @@
 package be.howest.ti.mobilesecurity.campusconnect.data.repository.implementation
 
 import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.EventDataAccess
+import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.JoinedEventDao
 import be.howest.ti.mobilesecurity.campusconnect.data.local.entity.EventEntity
+import be.howest.ti.mobilesecurity.campusconnect.data.local.entity.JoinedEventEntity
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.CampusConnectApi
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinRequest
+import be.howest.ti.mobilesecurity.campusconnect.data.repository.EventsRepository
+import be.howest.ti.mobilesecurity.campusconnect.core.network.AuthTokenProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -26,6 +31,7 @@ import javax.inject.Inject
 class EventsRepositoryNetworkImpl @Inject constructor(
     private val api: CampusConnectApi,
     private val eventDao: EventDataAccess,
+    private val joinedEventDao: JoinedEventDao,
     private val authTokenProvider: AuthTokenProvider
 ) : EventsRepository {
 
@@ -116,22 +122,22 @@ class EventsRepositoryNetworkImpl @Inject constructor(
      *
      * @return Flow emitting List<EventDto> of joined events
      */
-//    override fun getJoinedEvents(): Flow<List<EventDto>> {
-//        return eventDao.getJoinedEvents().map { entities ->
-//            entities.map { entity ->
-//                EventDto(
-//                    id = entity.id,
-//                    title = entity.title,
-//                    description = entity.description,
-//                    date = entity.date,
-//                    time = entity.time,
-//                    location = entity.location,
-//                    imageUrl = entity.imageUrl,
-//                    availableSeats = entity.availableSeats
-//                )
-//            }
-//        }
-//    }
+    override fun getJoinedEvents(): Flow<List<EventDto>> {
+        return eventDao.getJoinedEvents().map { entities ->
+            entities.map { entity ->
+                EventDto(
+                    id = entity.id,
+                    title = entity.title,
+                    description = entity.description,
+                    date = entity.date,
+                    time = entity.time,
+                    location = entity.location,
+                    imageUrl = entity.imageUrl,
+                    availableSeats = entity.availableSeats
+                )
+            }
+        }
+    }
 
     /**
      * Gets single event by ID from local database.
@@ -178,6 +184,12 @@ class EventsRepositoryNetworkImpl @Inject constructor(
      */
     override suspend fun joinEvent(eventId: Int, userId: Int): Result<String> {
         return try {
+
+            //step 0 : check if event already joined
+            val alreadyJoined = joinedEventDao.isAlreadyJoined(userId, eventId)
+            if (alreadyJoined > 0) {
+                return Result.failure(Exception("You have already joined this event."))
+            }
             // Step 1: Verify authentication
             val token = authTokenProvider.getToken()
             if (token == null) {
@@ -185,7 +197,11 @@ class EventsRepositoryNetworkImpl @Inject constructor(
             }
 
             // Step 2: Create request body
-            val request = JoinRequest(eventId)
+//            val request = JoinRequest(eventId)
+            val request = JoinRequest(
+                eventId = eventId,
+                userId = userId
+            )
 
             // Step 3: Make API call
             // POST http://10.0.2.2:5000/api/v1/events/join
@@ -194,8 +210,12 @@ class EventsRepositoryNetworkImpl @Inject constructor(
             val response = api.joinEvent(request)
 
             // Step 4: Update local database
-            // Mark event as joined for current user
-            eventDao.markEventAsJoined(eventId)
+            joinedEventDao.insert(
+                JoinedEventEntity(
+                    userID = userId,
+                    eventID = eventId
+                )
+            )
 
             // Step 5: Return success message from API
             Result.success(response.message)

@@ -10,23 +10,3 @@ data class EventDto(
     val imageUrl: String?,
     val availableSeats: Int
 )
-data class LoginRequest(
-    val name: String,
-    val userId: Int
-)
-
-data class LoginResponse(
-    val name: String,
-    val token: String,
-    val userId: Int
-)
-
-data class JoinRequest(
-    val eventId: Int,
-    val userId: Int
-)
-
-data class JoinResponse(
-    val message: String,
-    val success: Boolean
-)

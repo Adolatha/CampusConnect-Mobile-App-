@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
 import be.howest.ti.mobilesecurity.campusconnect.data.repository.EventsRepository
+import be.howest.ti.mobilesecurity.campusconnect.data.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,8 @@ class EventsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(EventsUiState())
     val uiState: StateFlow<EventsUiState> = _uiState.asStateFlow()
+    private val _joinSuccess = MutableStateFlow<String?>(null)
+    val joinSuccess: StateFlow<String?> = _joinSuccess.asStateFlow()
 
     init {
         // Observe events from database (reactive updates)
@@ -117,6 +120,7 @@ class EventsViewModel @Inject constructor(
 
                 if (result.isSuccess) {
                     // Reload events to get updated participant count
+                    _joinSuccess.value = "You successfully joined this event!"
                     loadEvents()
                 } else {
                     val exception = result.exceptionOrNull()
