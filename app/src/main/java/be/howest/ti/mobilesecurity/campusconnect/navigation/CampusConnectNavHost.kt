@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import be.howest.ti.mobilesecurity.campusconnect.ui.auth.LoginScreen
+import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventsScreen
+import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventDetailScreen
 
 /**
  * Main navigation host for the CampusConnect app
@@ -60,31 +62,31 @@ fun CampusConnectNavHost(
             )
         }
 
-        // My Events Screen
-        composable(Screen.MyEvents.route) {
-            MyEventsScreen(
-                onBack = { navController.popBackStack() }
-            )
-        }
+//        // My Events Screen
+//        composable(Screen.MyEvents.route) {
+//            MyEventsScreen(
+//                onBack = { navController.popBackStack() }
+//            )
+//        }
 
-        // Settings Screen
-        composable(Screen.Settings.route) {
-            SettingsScreen(
-                onBack = { navController.popBackStack() },
-                onLogout = {
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(0) { inclusive = true }
-                    }
-                }
-            )
-        }
+//        // Settings Screen
+//        composable(Screen.Settings.route) {
+//            SettingsScreen(
+//                onBack = { navController.popBackStack() },
+//                onLogout = {
+//                    navController.navigate(Screen.Login.route) {
+//                        popUpTo(0) { inclusive = true }
+//                    }
+//                }
+//            )
+//        }
 
-        // Help Screen
-        composable(Screen.Help.route) {
-            HelpScreen(
-                onNavigateBack = { navController.popBackStack() }
-            )
-        }
+//        // Help Screen
+//        composable(Screen.Help.route) {
+//            HelpScreen(
+//                onNavigateBack = { navController.popBackStack() }
+//            )
+//        }
 
         // Hidden Admin Screen (secret)
         composable(Screen.HiddenAdmin.route) {

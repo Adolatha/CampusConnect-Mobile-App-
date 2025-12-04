@@ -6,6 +6,6 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "joined_events")
 data class JoinedEventEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val userId: Int,
-    val eventId: Int
+    val userID: Int,
+    val eventID: Int
 )

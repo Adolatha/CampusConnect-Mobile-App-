@@ -3,6 +3,8 @@ package be.howest.ti.mobilesecurity.campusconnect.di
 import android.content.Context
 import be.howest.ti.mobilesecurity.campusconnect.data.local.CampusDatabase
 import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.EventDataAccess
+import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.JoinedEventDao
+import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.UserDataAccess
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,7 +36,7 @@ object DatabaseModule {
      * Used by EventsRepository for local event caching.
      */
     @Provides
-    fun provideEventDao(database: CampusDatabase): EventDao {
+    fun provideEventDao(database: CampusDatabase): EventDataAccess {
         return database.eventDao()
     }
 
@@ -43,7 +45,7 @@ object DatabaseModule {
      * Used by AuthRepository for user information storage.
      */
     @Provides
-    fun provideUserDao(database: CampusDatabase): UserDao {
+    fun provideUserDao(database: CampusDatabase): UserDataAccess {
         return database.userDao()
     }
 
