@@ -24,6 +24,8 @@ class EventsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow(EventsUiState())
     val uiState: StateFlow<EventsUiState> = _uiState.asStateFlow()
+    private val _joinSuccess = MutableStateFlow<String?>(null)
+    val joinSuccess: StateFlow<String?> = _joinSuccess.asStateFlow()
 
     init {
         // Observe events from database (reactive updates)
@@ -117,6 +119,7 @@ class EventsViewModel @Inject constructor(
 
                 if (result.isSuccess) {
                     // Reload events to get updated participant count
+                    _joinSuccess.value = "You successfully joined this event!"
                     loadEvents()
                 } else {
                     val exception = result.exceptionOrNull()

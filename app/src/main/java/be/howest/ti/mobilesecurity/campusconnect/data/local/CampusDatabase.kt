@@ -20,7 +20,7 @@ abstract class CampusDatabase : RoomDatabase(){
     abstract fun eventDataAccess(): EventDataAccess
     abstract fun eventDao(): be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.EventDataAccess
     abstract fun userDao(): be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.UserDataAccess
-//    abstract fun joinedEventDao(): be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.JoinedEventDao
+    abstract fun joinedEventDao(): be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.JoinedEventDao
 
     companion object {
 

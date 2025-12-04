@@ -2,6 +2,8 @@ package be.howest.ti.mobilesecurity.campusconnect.data.remote
 
 
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinRequest
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -121,7 +123,7 @@ interface CampusConnectApi {
      * matches the userId in the request body, or remove userId from request
      * and derive it from the JWT token on the server side.
      */
-//    @POST("events/join")
-//    suspend fun joinEvent(@Body request: JoinRequest): JoinResponse
+    @POST("events/join")
+    suspend fun joinEvent(@Body request: JoinRequest): JoinResponse
 }
 
