@@ -8,6 +8,7 @@ import be.howest.ti.mobilesecurity.campusconnect.data.remote.CampusConnectApi
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinRequest
 import be.howest.ti.mobilesecurity.campusconnect.data.repository.EventsRepository
+import be.howest.ti.mobilesecurity.campusconnect.core.network.AuthTokenProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

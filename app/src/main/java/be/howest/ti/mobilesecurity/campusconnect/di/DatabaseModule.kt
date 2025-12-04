@@ -62,9 +62,6 @@ object DatabaseModule {
      * Provides EventDataAccess from CampusDatabase.
      * Legacy DAO interface - can be removed if not used.
      */
-    @Provides
-    fun provideEventDataAccess(database: CampusDatabase): EventDataAccess {
-        return database.eventDataAccess()
-    }
+
 }
 

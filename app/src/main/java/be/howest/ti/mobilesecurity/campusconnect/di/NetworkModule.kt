@@ -1,6 +1,7 @@
 package be.howest.ti.mobilesecurity.campusconnect.di
 
 import android.content.Context
+import be.howest.ti.mobilesecurity.campusconnect.core.network.AuthTokenProvider
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.CampusConnectApi
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
