@@ -21,8 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.unit.dp
-
+import be.howest.ti.mobilesecurity.campusconnect.ui.Components.EventCard
 
 /**
  * Events list screen - displays all available events from the API
