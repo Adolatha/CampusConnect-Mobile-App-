@@ -1,8 +1,6 @@
-package be.howest.ti.mobilesecurity.campusconnect.data.repository
+package be.howest.ti.mobilesecurity.campusconnect.domain
 
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
-import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinRequest
-import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinResponse
 import kotlinx.coroutines.flow.Flow
 
 interface EventsRepository {
@@ -31,4 +29,3 @@ interface EventsRepository {
      */
     suspend fun joinEvent(eventId: Int, userId: Int): Result<String>
 }
-
