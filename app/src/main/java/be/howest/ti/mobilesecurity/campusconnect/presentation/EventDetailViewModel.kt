@@ -3,7 +3,7 @@ package be.howest.ti.mobilesecurity.campusconnect.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.EventDto
-import be.howest.ti.mobilesecurity.campusconnect.data.repository.EventsRepository
+import be.howest.ti.mobilesecurity.campusconnect.domain.EventsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

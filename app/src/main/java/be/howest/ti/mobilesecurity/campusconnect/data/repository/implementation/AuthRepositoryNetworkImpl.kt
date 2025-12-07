@@ -8,7 +8,7 @@ import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.Use
 import be.howest.ti.mobilesecurity.campusconnect.data.local.entity.UserEntity
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.CampusConnectApi
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.User
-import be.howest.ti.mobilesecurity.campusconnect.data.repository.AuthRepository
+import be.howest.ti.mobilesecurity.campusconnect.domain.repository.AuthRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
