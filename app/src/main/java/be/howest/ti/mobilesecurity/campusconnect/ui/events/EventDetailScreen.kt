@@ -77,9 +77,7 @@ fun EventDetailScreen(
                 is EventDetailUiState.Success -> {
                     val event = uiState.event
 
-                    val realUrl = event.imageUrl?.let { url ->
-                        url.replace("https://ibb.co/", "https://i.ibb.co/") + ".jpg"
-                    }
+                    val realUrl = event.imageUrl
                     AsyncImage(
                         model = realUrl,
                         contentDescription = event.title,
