@@ -1,5 +1,8 @@
 package be.howest.ti.mobilesecurity.campusconnect.presentation
 
+import android.app.Application
+import android.content.Context
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import be.howest.ti.mobilesecurity.campusconnect.domain.repository.AuthRepository
@@ -19,8 +22,9 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val authRepository: AuthRepository
-) : ViewModel() {
+    private val authRepository: AuthRepository,
+    private val app: Application
+) : AndroidViewModel(app) {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
@@ -58,6 +62,7 @@ class LoginViewModel @Inject constructor(
 
                 if (result.isSuccess) {
                     android.util.Log.d("LoginViewModel", "Login successful!")
+                    saveLoggedInUser(name, userId)
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isLoggedIn = true,
@@ -92,6 +97,17 @@ class LoginViewModel @Inject constructor(
             }
         }
     }
+    private fun saveLoggedInUser(name: String, userId: Int) {
+        val prefs = app.getSharedPreferences("auth", Context.MODE_PRIVATE)
+
+        prefs.edit()
+            .putString("auth_username", name)
+            .putInt("auth_userId", userId)
+            .apply()
+
+        android.util.Log.d("LoginViewModel", "Saved logged in user: $name ($userId)")
+    }
+
 }
 
 /**
