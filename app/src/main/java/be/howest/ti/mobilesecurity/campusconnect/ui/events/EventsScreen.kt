@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -50,6 +51,7 @@ import be.howest.ti.mobilesecurity.campusconnect.ui.Components.EventCard
 fun EventsScreen(
     onEventClick: (Int) -> Unit,
     onSettingsClick: () -> Unit,
+    onOpenAdmin: () -> Unit,
     viewModel: EventsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -115,6 +117,7 @@ fun EventsScreen(
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
+
                 uiState.events.isEmpty() && !uiState.isLoading -> {
                     Column(
                         modifier = Modifier.align(Alignment.Center),
@@ -130,20 +133,38 @@ fun EventsScreen(
                         }
                     }
                 }
+
                 else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    Column(
+                        modifier = Modifier.fillMaxSize()
                     ) {
-                        items(uiState.events) { event ->
-                            EventCard(
-                                event = event,
-                                onCardClick = { onEventClick(event.id) },
-                                onJoinClick = {
-                                    launcherFine.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-                                    viewModel.joinEvent(event.id) }
-                            )
+
+                        // 🔐 SECRET ADMIN BUTTON (NOW VISIBLE)
+                        Button(
+                            onClick = { onOpenAdmin() },
+                            modifier = Modifier
+                                .padding(16.dp)
+                                .fillMaxWidth()
+                        ) {
+                            Text("Secret Admin Panel")
+                        }
+
+                        // 📜 EVENTS LIST
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(uiState.events) { event ->
+                                EventCard(
+                                    event = event,
+                                    onCardClick = { onEventClick(event.id) },
+                                    onJoinClick = {
+                                        launcherFine.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                                        viewModel.joinEvent(event.id)
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -151,4 +172,3 @@ fun EventsScreen(
         }
     }
 }
-

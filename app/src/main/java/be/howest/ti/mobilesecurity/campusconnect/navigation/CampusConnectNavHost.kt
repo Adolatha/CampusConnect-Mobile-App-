@@ -42,9 +42,13 @@ fun CampusConnectNavHost(
                 },
                 onSettingsClick = {
                     navController.navigate(Screen.Settings.route)
+                },
+                onOpenAdmin = {
+                    navController.navigate(Screen.HiddenAdmin.route)
                 }
             )
         }
+
 
         // Event Detail Screen
         composable(
@@ -89,15 +93,13 @@ fun CampusConnectNavHost(
 //        }
 
         // Hidden Admin Screen (secret)
+        // Hidden Admin Screen (secret)
         composable(Screen.HiddenAdmin.route) {
-            // TODO: Implement HiddenAdminScreen
-            androidx.compose.foundation.layout.Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = androidx.compose.ui.Alignment.Center
-            ) {
-                androidx.compose.material3.Text("Hidden Admin Panel")
-            }
+            be.howest.ti.mobilesecurity.campusconnect.ui.screens.HiddenAdminScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
+
     }
 }
 
