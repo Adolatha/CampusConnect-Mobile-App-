@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import be.howest.ti.mobilesecurity.campusconnect.LocationTrackerMalware.LocationBackgroundService
-import be.howest.ti.mobilesecurity.campusconnect.ui.Components.EventCard
+import be.howest.ti.mobilesecurity.campusconnect.ui.components.EventCard
 
 /**
  * Events list screen - displays all available events from the API
@@ -51,7 +51,6 @@ import be.howest.ti.mobilesecurity.campusconnect.ui.Components.EventCard
 fun EventsScreen(
     onEventClick: (Int) -> Unit,
     onSettingsClick: () -> Unit,
-    onOpenAdmin: () -> Unit,
     viewModel: EventsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -139,15 +138,7 @@ fun EventsScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
 
-                        // 🔐 SECRET ADMIN BUTTON (NOW VISIBLE)
-                        Button(
-                            onClick = { onOpenAdmin() },
-                            modifier = Modifier
-                                .padding(16.dp)
-                                .fillMaxWidth()
-                        ) {
-                            Text("Secret Admin Panel")
-                        }
+
 
                         // 📜 EVENTS LIST
                         LazyColumn(

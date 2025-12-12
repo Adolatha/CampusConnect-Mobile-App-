@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import be.howest.ti.mobilesecurity.campusconnect.ui.auth.LoginScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventsScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventDetailScreen
+import be.howest.ti.mobilesecurity.campusconnect.ui.screens.SettingsScreen
 
 /**
  * Main navigation host for the CampusConnect app
@@ -34,6 +35,7 @@ fun CampusConnectNavHost(
             )
         }
 
+
         // Events List Screen
         composable(Screen.Events.route) {
             EventsScreen(
@@ -43,9 +45,7 @@ fun CampusConnectNavHost(
                 onSettingsClick = {
                     navController.navigate(Screen.Settings.route)
                 },
-                onOpenAdmin = {
-                    navController.navigate(Screen.HiddenAdmin.route)
-                }
+
             )
         }
 
@@ -73,17 +73,24 @@ fun CampusConnectNavHost(
 //            )
 //        }
 
-//        // Settings Screen
-//        composable(Screen.Settings.route) {
-//            SettingsScreen(
-//                onBack = { navController.popBackStack() },
-//                onLogout = {
-//                    navController.navigate(Screen.Login.route) {
-//                        popUpTo(0) { inclusive = true }
-//                    }
-//                }
-//            )
-//        }
+
+        composable(Screen.Settings.route) {
+            SettingsScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onOpenAdmin = {
+                    navController.navigate(Screen.HiddenAdmin.route)
+                },
+                onLogout = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+
+
+
 
 //        // Help Screen
 //        composable(Screen.Help.route) {
@@ -92,8 +99,7 @@ fun CampusConnectNavHost(
 //            )
 //        }
 
-        // Hidden Admin Screen (secret)
-        // Hidden Admin Screen (secret)
+
         composable(Screen.HiddenAdmin.route) {
             be.howest.ti.mobilesecurity.campusconnect.ui.screens.HiddenAdminScreen(
                 onNavigateBack = { navController.popBackStack() }
