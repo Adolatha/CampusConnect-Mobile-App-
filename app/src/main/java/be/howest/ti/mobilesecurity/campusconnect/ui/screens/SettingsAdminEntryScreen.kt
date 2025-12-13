@@ -19,7 +19,6 @@ import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsUiState
 import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsViewModel
 import be.howest.ti.mobilesecurity.campusconnect.ui.components.ConfirmDialog
 import androidx.compose.material3.TopAppBar
-import be.howest.ti.mobilesecurity.campusconnect.core.RootDetector
 
 
 /**
@@ -34,14 +33,7 @@ fun SettingsAdminEntryScreen(
     onLogout: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
-    val isRooted = remember {
-        RootDetector.isDeviceRooted()
-    }
 
-    if (isRooted) {
-        RootBlockedSettingsScreen(onNavigateBack = onNavigateBack)
-        return
-    }
 
 
     val uiState by viewModel.uiState.collectAsState()
