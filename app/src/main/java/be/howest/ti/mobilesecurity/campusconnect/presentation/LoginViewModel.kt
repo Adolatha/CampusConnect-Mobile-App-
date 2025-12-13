@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import be.howest.ti.mobilesecurity.campusconnect.domain.repository.AuthRepository
+import be.howest.ti.mobilesecurity.campusconnect.security.InsecureCredentialStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -104,6 +105,14 @@ class LoginViewModel @Inject constructor(
             .putString("auth_username", name)
             .putInt("auth_userId", userId)
             .apply()
+        // ❌ Intentionally insecure credential storage
+        val insecureStore = InsecureCredentialStore(app)
+        insecureStore.saveCredentials(
+            userId = userId.toString(),
+            token = "session_token_$userId"
+        )
+        android.util.Log.d("INSECURE_PREFS", "saveLoggedInUser() EXECUTED")
+
 
         android.util.Log.d("LoginViewModel", "Saved logged in user: $name ($userId)")
     }

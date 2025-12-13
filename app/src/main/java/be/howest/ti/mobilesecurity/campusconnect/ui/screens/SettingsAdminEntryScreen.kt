@@ -19,6 +19,8 @@ import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsUiState
 import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsViewModel
 import be.howest.ti.mobilesecurity.campusconnect.ui.components.ConfirmDialog
 import androidx.compose.material3.TopAppBar
+import be.howest.ti.mobilesecurity.campusconnect.core.RootDetector
+
 
 /**
  * Settings screen with user info and logout option
@@ -27,11 +29,21 @@ import androidx.compose.material3.TopAppBar
 
 
 @Composable
-fun SettingsScreen(
+fun SettingsAdminEntryScreen(
     onNavigateBack: () -> Unit,
     onLogout: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
+    val isRooted = remember {
+        RootDetector.isDeviceRooted()
+    }
+
+    if (isRooted) {
+        RootBlockedSettingsScreen(onNavigateBack = onNavigateBack)
+        return
+    }
+
+
     val uiState by viewModel.uiState.collectAsState()
     val developerOptionsEnabled by viewModel.developerOptionsEnabled.collectAsState()
     var showLogoutDialog by remember { mutableStateOf(false) }
@@ -77,7 +89,7 @@ fun SettingsScreen(
     }
 }
 @Composable
-fun SettingsScreen(
+fun SettingsAdminEntryScreen(
     onNavigateBack: () -> Unit,
     onOpenAdmin: () -> Unit,
     onLogout: () -> Unit
@@ -271,4 +283,38 @@ fun SettingsScreenPreview() {
         )
     }
 }
+
+@Composable
+fun RootBlockedSettingsScreen(onNavigateBack: () -> Unit) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Settings") },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "This functionality is blocked on rooted devices.",
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+}
+
 

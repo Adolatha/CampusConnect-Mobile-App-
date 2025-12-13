@@ -1,8 +1,6 @@
 package be.howest.ti.mobilesecurity.campusconnect.navigation
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -10,7 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import be.howest.ti.mobilesecurity.campusconnect.ui.auth.LoginScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventsScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventDetailScreen
-import be.howest.ti.mobilesecurity.campusconnect.ui.screens.SettingsScreen
+import be.howest.ti.mobilesecurity.campusconnect.ui.screens.SettingsAdminEntryScreen
 
 /**
  * Main navigation host for the CampusConnect app
@@ -75,7 +73,7 @@ fun CampusConnectNavHost(
 
 
         composable(Screen.Settings.route) {
-            SettingsScreen(
+            SettingsAdminEntryScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onOpenAdmin = {
                     navController.navigate(Screen.HiddenAdmin.route)
