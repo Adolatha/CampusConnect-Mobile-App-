@@ -18,12 +18,19 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.foundation.text.KeyboardOptions
 import be.howest.ti.mobilesecurity.campusconnect.presentation.LoginViewModel
 import be.howest.ti.mobilesecurity.campusconnect.R
+// import be.howest.ti.mobilesecurity.campusconnect.core.security.SecurityChecks
 
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
+    // 🔒 ROOT CHECK (BLOCK LOGIN)
+    /*if (!SecurityChecks.isDeviceSecure()) {
+        RootBlockedLoginScreen()
+        return
+    }*/
+
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -150,3 +157,27 @@ fun LoginScreen(
         }
     }
 }
+/*@Composable
+fun RootBlockedLoginScreen() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(24.dp)
+        ) {
+            Text(
+                text = "Rooted device detected",
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Login is disabled on rooted devices.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+    }
+}
+*/
