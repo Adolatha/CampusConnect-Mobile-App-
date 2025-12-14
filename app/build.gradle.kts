@@ -114,4 +114,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
 
+    //secure encryption
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    implementation("androidx.activity:activity-compose:1.7.0")
+
 }
