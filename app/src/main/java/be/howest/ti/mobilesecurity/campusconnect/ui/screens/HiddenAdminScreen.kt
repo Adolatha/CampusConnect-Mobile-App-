@@ -123,36 +123,36 @@ fun HiddenAdminScreen(
             HorizontalDivider()
 
             // Vulnerability information
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "🔓 Security Vulnerabilities in this Screen",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                    Text(
-                        text = """
-                            1. Hardcoded admin password in source code
-                            2. Secret keys stored in client application
-                            3. Security through obscurity (hidden URL)
-                            4. No server-side validation
-                            5. IDOR vulnerability - anyone with the route can access
-                            
-                            Hint: Try decompiling the APK to find the password!
-                        """.trimIndent(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+//            Card(
+//                modifier = Modifier.fillMaxWidth(),
+//                colors = CardDefaults.cardColors(
+//                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+//                )
+//            ) {
+//                Column(
+//                    modifier = Modifier.padding(16.dp),
+//                    verticalArrangement = Arrangement.spacedBy(8.dp)
+//                ) {
+//                    Text(
+//                        text = "🔓 Security Vulnerabilities in this Screen",
+//                        style = MaterialTheme.typography.titleMedium,
+//                        color = MaterialTheme.colorScheme.error
+//                    )
+//                    Text(
+//                        text = """
+//                            1. Hardcoded admin password in source code
+//                            2. Secret keys stored in client application
+//                            3. Security through obscurity (hidden URL)
+//                            4. No server-side validation
+//                            5. IDOR vulnerability - anyone with the route can access
+//
+//                            Hint: Try decompiling the APK to find the password!
+//                        """.trimIndent(),
+//                        style = MaterialTheme.typography.bodySmall,
+//                        color = MaterialTheme.colorScheme.onSurfaceVariant
+//                    )
+//                }
+//            }
         }
     }
 }
