@@ -31,6 +31,10 @@ class EventsViewModel @Inject constructor(
     private val _joinSuccess = MutableStateFlow<String?>(null)
     val joinSuccess: StateFlow<String?> = _joinSuccess.asStateFlow()
 
+    private val _myEvents = MutableStateFlow<List<EventDto>>(emptyList())
+    val myEvents: StateFlow<List<EventDto>> = _myEvents
+
+
     init {
         // Observe events from database (reactive updates)
         observeEvents()
@@ -103,7 +107,7 @@ class EventsViewModel @Inject constructor(
 
     /**
      * Joins an event by calling the API.
-     * Requires user to be authenticated (userId must be available).
+     * Requires user to be authenticated (userId must be available vulnerable for IDOR).
      */
     fun joinEvent(eventId: Int) {
         viewModelScope.launch {
@@ -138,6 +142,31 @@ class EventsViewModel @Inject constructor(
             }
         }
     }
+
+    /**
+     * get my joined events  by calling the API.
+     * Requires user to be authenticated, this uses the session cookie to authenticate(this is secure).
+     */
+    fun loadMyEvents() {
+        viewModelScope.launch {
+            try {
+                val result = eventsRepository.getMyJoinedEvents()
+
+                if (result.isSuccess) {
+                    _myEvents.value = result.getOrNull() ?: emptyList()
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        error = result.exceptionOrNull()?.message
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    error = e.message ?: "Failed to load your events"
+                )
+            }
+        }
+    }
+
 }
 
 /**

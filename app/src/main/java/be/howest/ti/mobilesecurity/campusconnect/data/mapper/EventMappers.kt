@@ -11,7 +11,6 @@ fun EventDto.toEntity(): EventEntity = EventEntity(
     time = time,
     location = location,
     imageUrl = imageUrl,
-    availableSeats = availableSeats,
     isJoined = false
 )
 
@@ -22,6 +21,5 @@ fun EventEntity.toDto(): EventDto = EventDto(
     date = date,
     time = time,
     location = location,
-    imageUrl = imageUrl,
-    availableSeats = availableSeats,
+    imageUrl = imageUrl
 )

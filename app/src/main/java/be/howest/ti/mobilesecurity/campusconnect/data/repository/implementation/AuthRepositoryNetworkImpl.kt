@@ -1,7 +1,7 @@
 package be.howest.ti.mobilesecurity.campusconnect.data.repository.implementation
 
 
-import be.howest.ti.mobilesecurity.campusconnect.core.network.AuthTokenProvider
+import be.howest.ti.mobilesecurity.campusconnect.core.security.InsecureCredentialStore
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginResponse
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginRequest
 import be.howest.ti.mobilesecurity.campusconnect.data.local.dataAccessObject.UserDataAccess
@@ -28,116 +28,129 @@ import javax.inject.Inject
  * - Data layer provides implementation (this class)
  * - UI layer depends only on interface, not implementation
  */
+/**
+ * Network-enabled implementation of AuthRepository.
+ * Communicates with CampusConnect API at http://10.0.2.2:5000/api/v1/
+ *
+ * RESPONSIBILITIES:
+ * - Authenticate users via API login endpoint
+ * - Store credentials locally using INSECURE encryption (assignment requirement)
+ * - Cache logged-in user data in Room database
+ * - Provide user information to UI layer
+ *
+ * SECURITY DESIGN NOTES:
+ * - Backend authentication is SESSION-BASED (no JWT, no Bearer token)
+ * - The API does NOT return an authentication token
+ * - A fake/local token is stored only on the client to demonstrate insecure storage
+ * - The backend does NOT trust any locally stored credentials
+ *
+ * ARCHITECTURE:
+ * - Domain layer defines AuthRepository interface
+ * - Data layer provides this implementation
+ * - UI layer depends only on the interface
+ */
 class AuthRepositoryNetworkImpl @Inject constructor(
     private val api: CampusConnectApi,
     private val userDao: UserDataAccess,
-    private val authTokenProvider: AuthTokenProvider
+    private val insecureCredentialStore: InsecureCredentialStore
 ) : AuthRepository {
 
-    /**U
-     * Authenticates user with CampusConnect API.
+    /**
+     * Authenticates a user with the CampusConnect API.
      *
-     * API Flow:
-     * 1. Create LoginRequest with name and userId
-     * 2. Send POST to http://10.0.2.2:5000/api/v1/auth/login
-     * 3. API validates and returns { "token": "jwt...", "userId": 123, "name": "..." }
-     * 4. Save JWT token to AuthTokenProvider (SharedPreferences)
-     * 5. Cache user info in Room database
-     * 6. Return success with LoginResponse
+     * API FLOW:
+     * 1. Create LoginRequest with student name and student ID
+     * 2. Send POST request to /api/v1/auth/login
+     * 3. Backend creates a session and returns user information
+     * 4. Store credentials locally using weak, reversible encryption
+     * 5. Cache user information in Room database
+     * 6. Return LoginResponse to UI layer
      *
-     * Error Handling:
-     * - Network error: UnknownHostException, SocketTimeoutException
-     * - 401 Unauthorized: Invalid credentials
-     * - 500 Server Error: Backend issue
-     * - JSON parsing error: Unexpected response format
+     * IMPORTANT:
+     * - No authentication token is returned by the backend
+     * - Stored credentials are NOT used for authorization
+     * - Session cookie is automatically handled by OkHttp
      *
-     * @param name Username for authentication
-     * @param userId User ID for authentication
+     * @param name Student name
+     * @param userId Student ID
      * @return Result.success(LoginResponse) on success, Result.failure(Exception) on error
      */
     override suspend fun login(name: String, userId: Int): Result<LoginResponse> {
         return try {
-            // Step 1: Create request body
+            // Step 1: Create login request body
             val request = LoginRequest(name, userId)
-            android.util.Log.d("AuthRepo", " Starting login: name=$name, userId=$userId")
 
-            // Step 2: Make API call (Retrofit handles JSON conversion)
-            // POST http://10.0.2.2:5000/api/v1/auth/login
-            // Body: {"name":"...", "userId":123}
-            android.util.Log.d("AuthRepo", " Calling API login endpoint...")
+            // Step 2: Call login endpoint (Retrofit handles JSON serialization)
             val response = api.login(request)
-            android.util.Log.d("AuthRepo", " API response received: token=${response.token.take(20)}..., userId=${response.userId}, name=${response.name}")
 
-            // Step 3: Save JWT token for future authenticated requests
-            // This token will be automatically added to all subsequent API calls
-            authTokenProvider.saveToken(response.token)
-            android.util.Log.d("AuthRepo", " Token saved to storage")
+            // Step 3: Store credentials locally using INSECURE encryption
+            // This token is CLIENT-SIDE ONLY and NOT trusted by the backend
+            insecureCredentialStore.saveCredentials(
+                userId = response.userId.toString(),
+                token = "${response.userId}:${response.name}"
+            )
 
             // Step 4: Cache user in local Room database for offline access
             userDao.upsert(
                 UserEntity(
                     userId = response.userId,
-                    name = response.name,
-                    token = response.token
+                    name = response.name
                 )
             )
-            android.util.Log.d("AuthRepo", " User saved to Room database")
 
-            // Step 5: Return success result
+            // Step 5: Return successful login result
             Result.success(response)
+
         } catch (e: Exception) {
-            // Handle any errors (network, parsing, server errors)
-            // UI layer will display error message to user
-            android.util.Log.e("AuthRepo", " Login failed", e)
-            android.util.Log.e("AuthRepo", " Error type: ${e.javaClass.simpleName}")
-            android.util.Log.e("AuthRepo", " Error message: ${e.message}")
+            // Error handling:
+            // - Network issues
+            // - Server errors
+            // - JSON parsing issues
             Result.failure(e)
         }
     }
 
     /**
-     * Retrieves current user from local database.
-     * Returns Flow for reactive updates in UI.
+     * Retrieves the currently logged-in user from the local database.
      *
-     * Note: userDao.getCurrent() is a suspend function, not a Flow.
-     * We wrap it in a flow for consistency with the interface.
+     * NOTE:
+     * - This does NOT perform authentication
+     * - It simply returns cached user data
+     * - Authentication state is managed by the backend session
      *
-     * @return Flow emitting LoginResponse when user is logged in, null otherwise
+     * @return Flow emitting LoginResponse if a user is cached, null otherwise
      */
     override fun getCurrentUser(): Flow<LoginResponse?> {
         return kotlinx.coroutines.flow.flow {
             val entity = userDao.getCurrent()
-            emit(entity?.let {
-                LoginResponse(
-                    token = it.token,
-                    userId = it.userId,
-                    name = it.name
-                )
-            })
+            emit(
+                entity?.let {
+                    LoginResponse(
+                        success = true,
+                        userId = it.userId,
+                        name = it.name
+                    )
+                }
+            )
         }
     }
 
     /**
-     * Logs out current user.
+     * Logs out the current user.
      *
-     * Cleanup steps:
-     * 1. Clear JWT token from AuthTokenProvider
-     * 2. Delete user from Room database
-     * 3. Future API calls will no longer include Authorization header
+     * CLEANUP STEPS:
+     * 1. Clear insecurely stored local credentials
+     * 2. Remove cached user data from Room database
+     *
+     * NOTE:
+     * - Backend session will naturally expire
+     * - No token invalidation is required
      */
     override suspend fun logout() {
-        authTokenProvider.clearToken()
+        insecureCredentialStore.clear()
         userDao.clearAll()
     }
-
-    /**
-     * Gets stored JWT token.
-     * Used by OkHttp interceptor to add Authorization header to requests.
-     *
-     * @return JWT token string or null if not authenticated
-     */
-    override suspend fun getToken(): String? {
-        return authTokenProvider.getToken()
-    }
 }
+
+
 

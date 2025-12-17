@@ -7,6 +7,5 @@ data class EventDto(
     val date: String,
     val time: String?,
     val location: String,
-    val imageUrl: String?,
-    val availableSeats: Int
+    val imageUrl: String?
 )

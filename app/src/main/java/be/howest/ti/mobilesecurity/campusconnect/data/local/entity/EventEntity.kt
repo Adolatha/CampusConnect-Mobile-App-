@@ -15,6 +15,5 @@ data class EventEntity(
     val time: String?,
     val description: String,
     val imageUrl: String?,
-    val availableSeats: Int,
     val isJoined: Boolean = false  // For local tracking
 )

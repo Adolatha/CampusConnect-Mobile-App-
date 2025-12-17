@@ -13,7 +13,7 @@ import be.howest.ti.mobilesecurity.campusconnect.data.local.entity.JoinedEventEn
 
 @Database(
     entities = [EventEntity::class, UserEntity::class, JoinedEventEntity::class],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class CampusDatabase : RoomDatabase(){

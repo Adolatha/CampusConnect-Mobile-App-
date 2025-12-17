@@ -23,10 +23,5 @@ interface AuthRepository {
      * Logout user by clearing local data
      */
     suspend fun logout()
-
-    /**
-     * Get stored auth token
-     */
-    suspend fun getToken(): String?
 }
 

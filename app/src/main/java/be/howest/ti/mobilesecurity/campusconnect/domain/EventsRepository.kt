@@ -17,7 +17,7 @@ interface EventsRepository {
     /**
      * Get events that user has joined
      */
-    fun getJoinedEvents(): Flow<List<EventDto>>
+    suspend fun getMyJoinedEvents(): Result<List<EventDto>>
 
     /**
      * Get single event by ID

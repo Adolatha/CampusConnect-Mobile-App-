@@ -1,7 +1,6 @@
 package be.howest.ti.mobilesecurity.campusconnect.di
 
 import android.content.Context
-import be.howest.ti.mobilesecurity.campusconnect.core.network.AuthTokenProvider
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.CampusConnectApi
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -10,10 +9,13 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import okhttp3.JavaNetCookieJar
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import java.net.CookieManager
+import java.net.CookiePolicy
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -56,7 +58,7 @@ object NetworkModule {
      *
      * The API runs on port 5000 with version prefix /api/v1/
      */
-    private const val BASE_URL = "http://10.0.2.2:5000/api/v1/"
+    private const val BASE_URL = "http://localhost:5000/api/v1/"
     @Provides
     @Singleton
     fun provideMoshi(): Moshi {
@@ -66,64 +68,39 @@ object NetworkModule {
     }
 
     /**
-     * Provides OkHttpClient with JWT authentication interceptor.
+     * Provides OkHttpClient configured for SESSION-BASED authentication.
      *
-     * Flow:
-     * 1. For each request, check if a JWT token exists in local storage
-     * 2. If token exists, add it to the Authorization header as "Bearer {token}"
-     * 3. Logging interceptor captures all requests/responses for debugging
-     * 4. Network timeout is set to 30 seconds for slow connections
+     * FEATURES:
+     * - CookieJar enabled to store and send session cookies
+     * - Logging interceptor for debugging (Burp / Logcat)
+     * - Reasonable network timeouts
+     *
+     * IMPORTANT:
+     * - NO JWT interceptor
+     * - NO Authorization headers
+     * - Session cookie is set by backend on login
      */
     @Provides
     @Singleton
-    fun provideOkHttpClient(
-        @ApplicationContext context: Context,
-        authTokenProvider: AuthTokenProvider
-    ): OkHttpClient {
-        // Logging interceptor to see network requests/responses in Logcat
+    fun provideOkHttpClient(): OkHttpClient {
+        // Logging interceptor to inspect requests and responses
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         }
 
-        // JWT Authentication interceptor
-        val authInterceptor = okhttp3.Interceptor { chain ->
-            val originalRequest = chain.request()
-
-            // Get current JWT token from storage
-            val token = authTokenProvider.getToken()
-
-            // If token exists, add Authorization header
-            val newRequest = if (token != null) {
-                originalRequest.newBuilder()
-                    .header("Authorization", "Bearer $token")
-                    .build()
-            } else {
-                originalRequest
-            }
-
-            chain.proceed(newRequest)
+        // Cookie manager to persist session cookies
+        val cookieManager = CookieManager().apply {
+            setCookiePolicy(CookiePolicy.ACCEPT_ALL)
         }
 
         return OkHttpClient.Builder()
-            .addInterceptor(authInterceptor)      // Add JWT token to requests
-            .addInterceptor(loggingInterceptor)   // Log requests for debugging
+            .cookieJar(JavaNetCookieJar(cookieManager)) // SESSION HANDLING
+            .addInterceptor(loggingInterceptor)         // Debugging / Burp visibility
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .build()
     }
-
-    /**
-     * Provides AuthTokenProvider to access stored JWT token.
-     */
-    @Provides
-    @Singleton
-    fun provideAuthTokenProvider(
-        @ApplicationContext context: Context
-    ): AuthTokenProvider {
-        return AuthTokenProvider(context)
-    }
-
     @Provides
     @Singleton
     fun provideRetrofit(

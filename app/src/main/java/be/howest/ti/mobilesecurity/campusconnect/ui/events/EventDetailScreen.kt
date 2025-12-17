@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Settings
 
 /**
  * Event detail screen - shows full details of a single event
- * TODO: Implement full event details fetching from API
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,19 +122,13 @@ fun EventDetailScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    Text(
-                        text = "Available Seats: ${event.availableSeats}",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Button(
                         onClick = { /* TODO: Join */ },
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = event.availableSeats > 0
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(if (event.availableSeats > 0) "Join Event" else "Full")
+                        Text("Join Event")
                     }
                 }
             }

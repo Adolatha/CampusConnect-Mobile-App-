@@ -1,4 +1,4 @@
-package be.howest.ti.mobilesecurity.campusconnect.security
+package be.howest.ti.mobilesecurity.campusconnect.core.security
 
 import android.util.Base64
 import javax.crypto.Cipher
@@ -6,7 +6,7 @@ import javax.crypto.spec.SecretKeySpec
 
 object InsecureCrypto {
 
-    // ❌ Hardcoded key (VERY BAD – intentional)
+    // Hardcoded key (VERY BAD – intentional)
     private const val SECRET_KEY = "1234567890123456" // 16 bytes = AES-128
 
     private fun getCipher(mode: Int): Cipher {
