@@ -6,6 +6,7 @@ import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.JoinResponse
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginRequest
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginResponse
+import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.MyEventsResponse
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -47,17 +48,6 @@ interface CampusConnectApi {
 
     @POST("auth/login")
     suspend fun login(@Body request: LoginRequest): LoginResponse
-
-    /**
-     * Register new user endpoint - creates account and returns user info.
-     *
-     * POST /auth/register
-     * Request body: { "email": "user@example.com", "name": "John Doe" }
-     * Response 201: { "id": 1, "name": "John Doe", "email": "user@example.com" }
-     * Response 400: Missing fields
-     */
-    @POST("auth/register")
-    suspend fun register(@Body request: be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.RegisterRequest): be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.RegisterResponse
 
     /**
      * Get authenticated user information
@@ -127,5 +117,9 @@ interface CampusConnectApi {
      */
     @POST("events/join")
     suspend fun joinEvent(@Body request: JoinRequest): JoinResponse
+
+    @GET("myEvents")
+    suspend fun getMyEvents(): MyEventsResponse
+
 }
 

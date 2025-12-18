@@ -3,10 +3,9 @@ package be.howest.ti.mobilesecurity.campusconnect.presentation
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import be.howest.ti.mobilesecurity.campusconnect.domain.repository.AuthRepository
-import be.howest.ti.mobilesecurity.campusconnect.security.InsecureCredentialStore
+import be.howest.ti.mobilesecurity.campusconnect.core.security.InsecureCredentialStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

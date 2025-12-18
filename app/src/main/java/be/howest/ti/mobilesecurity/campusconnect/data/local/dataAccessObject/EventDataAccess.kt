@@ -23,8 +23,8 @@ interface EventDataAccess{
 
     //    @Query("UPDATE events SET isJoined = 1, currentParticipants = currentParticipants + 1 WHERE id = :eventId")
 //    suspend fun markEventAsJoined(eventId: Int)
-    @Query("""UPDATE events SET isJoined = 1, availableSeats = CASE WHEN availableSeats > 0 THEN availableSeats - 1 ELSE 0 END WHERE id = :eventId """)
-    suspend fun markEventAsJoined(eventId: Int)
+//    @Query("""UPDATE events SET isJoined = 1, availableSeats = CASE WHEN availableSeats > 0 THEN availableSeats - 1 ELSE 0 END WHERE id = :eventId """)
+//    suspend fun markEventAsJoined(eventId: Int)
 
     @Query("DELETE FROM events")
     suspend fun deleteAll()

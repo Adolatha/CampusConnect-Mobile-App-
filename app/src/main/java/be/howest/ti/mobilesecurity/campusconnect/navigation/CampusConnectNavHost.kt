@@ -1,13 +1,16 @@
 package be.howest.ti.mobilesecurity.campusconnect.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import be.howest.ti.mobilesecurity.campusconnect.presentation.EventsViewModel
 import be.howest.ti.mobilesecurity.campusconnect.ui.auth.LoginScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventsScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventDetailScreen
+import be.howest.ti.mobilesecurity.campusconnect.ui.events.MyJoinedEventScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.screens.SettingsAdminEntryScreen
 
 /**
@@ -46,8 +49,6 @@ fun CampusConnectNavHost(
 
             )
         }
-
-
         // Event Detail Screen
         composable(
             route = Screen.EventDetail.route,
@@ -64,19 +65,24 @@ fun CampusConnectNavHost(
             )
         }
 
-//        // My Events Screen
-//        composable(Screen.MyEvents.route) {
-//            MyEventsScreen(
-//                onBack = { navController.popBackStack() }
-//            )
-//        }
+       // My Events Screen
+       composable(Screen.MyEvents.route) {
+            val viewModel: EventsViewModel = hiltViewModel()
+            viewModel.loadMyEvents()
 
-
+            MyJoinedEventScreen(
+                viewModel = viewModel,
+                onBack = { navController.popBackStack() }
+            )
+        }
         composable(Screen.Settings.route) {
             SettingsAdminEntryScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onOpenAdmin = {
                     navController.navigate(Screen.HiddenAdmin.route)
+                },
+                onOpenMyEvents = {
+                    navController.navigate(Screen.MyEvents.route)
                 },
                 onLogout = {
                     navController.navigate(Screen.Login.route) {

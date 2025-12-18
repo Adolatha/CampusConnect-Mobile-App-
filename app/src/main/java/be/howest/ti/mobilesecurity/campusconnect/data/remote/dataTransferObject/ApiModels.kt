@@ -11,7 +11,7 @@ data class LoginRequest(
  * Login response from API
  */
 data class LoginResponse(
-    val token: String,
+    val success: Boolean,
     val userId: Int,
     val name: String
 )
@@ -34,23 +34,6 @@ data class JoinRequest(
 data class JoinResponse(
     val message: String,
     val success: Boolean
-)
-
-/**
- * Register request body
- */
-data class RegisterRequest(
-    val email: String,
-    val name: String
-)
-
-/**
- * Register response from API (201 Created)
- */
-data class RegisterResponse(
-    val id: Int,
-    val name: String,
-    val email: String
 )
 
 /**

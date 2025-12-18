@@ -5,23 +5,16 @@ package be.howest.ti.mobilesecurity.campusconnect.ui.screens
 import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ExitToApp
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsUiState
-import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsViewModel
-import be.howest.ti.mobilesecurity.campusconnect.ui.components.ConfirmDialog
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+//import androidx.lifecycle.viewmodel.compose.viewModel
 
 
 /**
@@ -32,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 fun SettingsAdminEntryScreen(
     onNavigateBack: () -> Unit,
     onOpenAdmin: () -> Unit,
+    onOpenMyEvents: () -> Unit,
     onLogout: () -> Unit
 ) {
     val context = LocalContext.current
@@ -70,6 +64,12 @@ fun SettingsAdminEntryScreen(
                 text = "$userName (ID: $userId)",
                 style = MaterialTheme.typography.titleMedium
             )
+            Button(
+                onClick = onOpenMyEvents,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("My Joined Events")
+            }
             VerifyYourselfSection()
 
             Divider()

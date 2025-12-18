@@ -1,8 +1,12 @@
-package be.howest.ti.mobilesecurity.campusconnect.security
+package be.howest.ti.mobilesecurity.campusconnect.core.security
 
 import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 
-class InsecureCredentialStore(context: Context) {
+class InsecureCredentialStore @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
 
     private val prefs = context.getSharedPreferences(
         "insecure_prefs",
