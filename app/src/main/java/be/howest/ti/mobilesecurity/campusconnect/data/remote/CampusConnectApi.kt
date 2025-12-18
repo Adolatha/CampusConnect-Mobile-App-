@@ -121,5 +121,9 @@ interface CampusConnectApi {
     @GET("myEvents")
     suspend fun getMyEvents(): MyEventsResponse
 
+    @POST("auth/logout")
+    suspend fun logout()
+
+
 }
 

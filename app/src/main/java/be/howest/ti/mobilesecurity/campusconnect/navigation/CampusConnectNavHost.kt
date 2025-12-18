@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import be.howest.ti.mobilesecurity.campusconnect.presentation.EventsViewModel
+import be.howest.ti.mobilesecurity.campusconnect.presentation.SettingsViewModel
 import be.howest.ti.mobilesecurity.campusconnect.ui.auth.LoginScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventsScreen
 import be.howest.ti.mobilesecurity.campusconnect.ui.events.EventDetailScreen
@@ -21,6 +22,7 @@ import be.howest.ti.mobilesecurity.campusconnect.ui.screens.SettingsAdminEntrySc
 fun CampusConnectNavHost(
     navController: NavHostController = rememberNavController()
 ) {
+    val settingsViewModel: SettingsViewModel = hiltViewModel()
     NavHost(
         navController = navController,
         startDestination = Screen.Login.route
@@ -85,8 +87,10 @@ fun CampusConnectNavHost(
                     navController.navigate(Screen.MyEvents.route)
                 },
                 onLogout = {
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
+                    settingsViewModel.logout {
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(Screen.Login.route) { inclusive = true }
+                        }
                     }
                 }
             )

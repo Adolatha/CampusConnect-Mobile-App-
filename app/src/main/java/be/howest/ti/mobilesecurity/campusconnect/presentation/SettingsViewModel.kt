@@ -2,6 +2,7 @@ package be.howest.ti.mobilesecurity.campusconnect.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import be.howest.ti.mobilesecurity.campusconnect.core.security.InsecureCredentialStore
 import be.howest.ti.mobilesecurity.campusconnect.data.remote.dataTransferObject.LoginResponse
 import be.howest.ti.mobilesecurity.campusconnect.domain.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,7 +18,8 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    private val insecureCredentialStore: InsecureCredentialStore
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<SettingsUiState>(SettingsUiState.Loading)
@@ -51,11 +53,19 @@ class SettingsViewModel @Inject constructor(
     /**
      * Logout user and clear all data
      */
-    fun logout() {
+    fun logout(onLoggedOut: () -> Unit) {
         viewModelScope.launch {
-            authRepository.logout()
+            try {
+                authRepository.logout()
+                insecureCredentialStore.clear()
+                onLoggedOut()
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
+
 
     /**
      * Toggle developer options

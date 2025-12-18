@@ -147,6 +147,7 @@ class AuthRepositoryNetworkImpl @Inject constructor(
      * - No token invalidation is required
      */
     override suspend fun logout() {
+        api.logout()
         insecureCredentialStore.clear()
         userDao.clearAll()
     }
