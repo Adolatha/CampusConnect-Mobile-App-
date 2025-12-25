@@ -36,17 +36,17 @@ Describe the implementation of the following topics.
 
 ### Screenshots
 1. Login screen
-![](ReadmeImages/Login.png)
+![](ReadmeImages/Login-screen.png)
 2. Events list screen
-![](ReadmeImages/EventsList.png)
+![](ReadmeImages/Events-list.png)
 3. Event details screen
-![](ReadmeImages/EventDetails.png)
+![](ReadmeImages/Event-details.png)
 4. User profile screen
-![](ReadmeImages/UserProfile.png)
+![](ReadmeImages/userProfile-screen.png)
 5. Joined events screen
-![](ReadmeImages/JoinedEvents.png)
+![](ReadmeImages/Myjoined-Events.png)
 6. Admin login screen
-![](ReadmeImages/AdminLogin.png)
+![](ReadmeImages/Admin-login.png)
 
 ### ![](ReadmeImages/API.png) Secure API request
 The request retrieves JSON data containing the list of events joined by the currently authenticated user in the following format:
