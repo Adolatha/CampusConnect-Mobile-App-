@@ -1,93 +1,121 @@
-# CampusConnect
+# Mobile Security project CampusConnect -  documentation
+
+## Groupmember
+1. Adolatha Uwimana
+2. Farah SABRIYE
+3. Ilyas DAHAJ BELGHAZOUANI
+4. Oleksandr KOTKOV
+
+## Project summary
+The project is called CampusConnect. Its main purpose is to help students discover new campus events, socialize, and improve their overall campus experience. After logging in, the user is taken to a list of available events. When an event is selected, the user can view detailed information including the description, date, time, and location. The user can join any event of their choice and is then registered for it, with no limit on the number of events they can join. The app also allows users to view all the events they have joined as well as access their profile.
+## Requirements
+### ℹ️ Legend
+- :heavy_check_mark: = Implemented
+- :x: = Not implemented
+- :hourglass: = Work in progress
 
 
+|Status|Description|Details|
+|---|---|---|
+|| **Application** || 
+|Implemented| 2 UI screens |There is more than 2 UI screens. Login, events list, event details, user profile, joined events, admin login|
+|Implemented| Secure API request |Get joined event request,that is bound to the currently authenticated user. Authentication is handled using a secure, server-signed and encrypted cookie. If the cookie is modified or invalid, the server detects it during verification and rejects the request. | 
+|Implemented| API request with IDOR |Join event request, an attacker can be able to join as another user and the server accepts the request as successful|
+|Implemented| Connection to room database |The users are saved in user table, events fetched from the api are immediately saved in the database in events table, and joined events are saved with the user who joined. |
+|Impemented| Secure storage |There is a functionality which allows the user to verify themselves in user profile screen. It takes student Id card image to verify and it is saved securely (encrypted) on the device |
+||  || 
+|| **Security** || 
+|Implemented| Unsafe storage |The application saves user credentials (username and Student ID) on the device with a very weak encryption using easy to guess key |
+|Implemented| Malware |This malware covertly tracks the user’s real-time location. Although it initially prompts the user to grant location permissions, the user is unaware that the application continues tracking their location in the background, even when it is not actively in use. After obtaining permission, the malware sends the device’s GPS coordinates to a remote backend server approximately every 20 seconds through automated POST requests.|
+|| Frida functionality
+|| Detect root and block functionality
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Overview app
+Describe the implementation of the following topics.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Screenshots
+1. Login screen
+![](ReadmeImages/Login.png)
+2. Events list screen
+![](ReadmeImages/EventsList.png)
+3. Event details screen
+![](ReadmeImages/EventDetails.png)
+4. User profile screen
+![](ReadmeImages/UserProfile.png)
+5. Joined events screen
+![](ReadmeImages/JoinedEvents.png)
+6. Admin login screen
+![](ReadmeImages/AdminLogin.png)
 
-## Add your files
+### ![](ReadmeImages/API.png) Secure API request
+The request retrieves JSON data containing the list of events joined by the currently authenticated user in the following format:
+{
+"joinedEvents": [
+{
+"id": ,
+"title": "",
+"description": "",
+"date": "",
+"time": "",
+"location": "",
+"imageUrl": ""
+}
+]
+}
+and displayed on the My Events screen. 
+The request is strictly bound to the logged-in user and authentication is handled using a secure, server-signed session cookie. 
+Because the cookie is signed, it cannot be modified by an attacker. If someone attempts to tamper with it or change the user
+identity, the server detects the invalid signature and rejects the request, returning a “Not logged in” error.
+#### Secure endpoint in Intercept
+![](ReadmeImages/secure-endpoint.png)
+#### Make changes to the request in Intercept
+![](ReadmeImages/testing-secureEndpoint.png)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### ![](ReadmeImages/API.png) API request with IDOR
+Request to the server to join an event by sending JSON containing both the eventId and the userId.
+Because the server trusts the userId coming from the client instead of the authenticated session, an attacker can modify the userId in the request and successfully join events on behalf of another user.
+The server returns JSON in the following format and the result is reflected in the backend:
+![](ReadmeImages/IDOR-endpoint.png)
 
-```
-cd existing_repo
-git remote add origin https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect.git
-git branch -M main
-git push -uf origin main
-```
+### Room database
+Events lists are fetched from API and saved in the database, then displayed in screen events list.
+When the user logins in the credentials(username, and student ID) are stored in the database, later are displayed in user profile screen.
+![](ReadmeImages/room-database.png) Login credentials
+![](ReadmeImages/events-database.png) Events fetched from API
 
-## Integrate with your tools
+### ![](ReadmeImages/Database.png) Secure storage
+There is a function of student ID verification. The student ID from the user profile(settings) screen are stored in Android’s internal storage at
+/data/data/be.howest.ti.mobilesecurity.campusconnect/files/verification/student_id.enc. Sandboxed not accessible by other apps and not user readable.
+![](ReadmeImages/secure-storage.png)
+### ![](ReadmeImages/Database.png) Unsecure storage
+Credentials used in login screen and displayed in user profile screen are stored in SharedPreferences at /data/data/be.howest.ti.mobilesecurity.campusconnect/shared_prefs/insecure_preferences.xml. The value it's self is 
+encrypted using a weak hard-coded key stored directly in the application code easily gettable by reverse engineering the app.
+![](ReadmeImages/Insecure-storage.png)
 
-- [ ] [Set up project integrations](https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect/-/settings/integrations)
+### ![](ReadmeImages/Notifications.png) Malware
+When the user taps the “Join event” button, the app displays a normal Android location permission dialog.
+The user believes this permission is required for event functionality, but in reality this action secretly triggers persistent background location tracking.
+Once the user grants location permission, the app starts a foreground background service that:
 
-## Collaborate with your team
+1. Continuously reads the device’s GPS location
+2. Sends the latitude, longitude, and logged in username to the backend through an HTTP POST request every 30 seconds posts data to http://10.0.2.2:5000/api/v1/malware/location
+#### Log from location tracking
+![](ReadmeImages/Malware-logcat.png)
+#### Location sent to server from the client.
+![](ReadmeImages/LocationSenttoServer.png)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### ![](ReadmeImages/Frida.png) Frida
+Detail implementation of Frida
 
-## Test and Deploy
+### ![](ReadmeImages/Root.png) Root
+Implementation of the detecting root and block functionality.
 
-Use the built-in continuous integration in GitLab.
+## Link to Panopto video
+https://
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Repositories
+- Code
+  - [Link to repository]
+- APK
+  - [Link to repository]
