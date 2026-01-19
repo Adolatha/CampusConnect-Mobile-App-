@@ -28,7 +28,7 @@ The project is called CampusConnect. Its main purpose is to help students discov
 | Implemented | Unsafe storage | The application saves user credentials (username and Student ID) on the device with a very weak encryption using easy to guess key                                                                                                                                                                                                                                                                                                         |
 | Implemented | Malware | This malware covertly tracks the user’s real-time location. Although it initially prompts the user to grant location permissions, the user is unaware that the application continues tracking their location in the background, even when it is not actively in use. After obtaining permission, the malware sends the device’s GPS coordinates to a remote backend server approximately every 20 seconds through automated POST requests. |
 | implemented | Frida functionality | Using a custom-written Frida script, client-side security logic is bypassed at runtime. The script hooks into application methods responsible for authorization checks and forces privileged behavior (e.g. admin access or successful verification) without modifying the APK. This demonstrates how runtime instrumentation can override application logic dynamically and highlights the limitations of client-side security controls.  |
-| implemented | Detect root and block functionality|  The application detects whether the device is rooted using client-side file-based checks for common root and Magisk indicators. If root is detected, the app restricts functionality and displays a warning message. This mechanism is intentionally client-side and can be bypassed using Magisk or runtime instrumentation tools, demonstrating the limitations of client-side security controls.                                       |
+| implemented | Detect root and block functionality| The application detects whether the device is rooted using client-side file-based checks for common root and Magisk indicators. If root is detected, the app restricts login functionality and displays a warning message. This mechanism is intentionally client-side and can be bypassed using Magisk or runtime instrumentation tools, demonstrating the limitations of client-side security controls.                                  |
 
 
 ## Overview app
@@ -47,6 +47,8 @@ Describe the implementation of the following topics.
 ![](ReadmeImages/Myjoined-Events.png)
 6. Admin login screen
 ![](ReadmeImages/Admin-login.png)
+7. Root detected, login blocked screen
+![](ReadmeImages/login-rootdetector.png)
 
 ### ![](ReadmeImages/API.png) Secure API request
 The request retrieves JSON data containing the list of events joined by the currently authenticated user in the following format:

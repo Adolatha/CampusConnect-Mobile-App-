@@ -18,18 +18,18 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.foundation.text.KeyboardOptions
 import be.howest.ti.mobilesecurity.campusconnect.presentation.LoginViewModel
 import be.howest.ti.mobilesecurity.campusconnect.R
-// import be.howest.ti.mobilesecurity.campusconnect.core.security.SecurityChecks
+import be.howest.ti.mobilesecurity.campusconnect.core.security.SecurityChecks
 
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
     viewModel: LoginViewModel = hiltViewModel()
 ) {
-    // 🔒 ROOT CHECK (BLOCK LOGIN)
-    /*if (!SecurityChecks.isDeviceSecure()) {
+    // ROOT CHECK (BLOCK LOGIN)
+    if (!SecurityChecks.isDeviceSecure()) {
         RootBlockedLoginScreen()
         return
-    }*/
+    }
 
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -157,7 +157,7 @@ fun LoginScreen(
         }
     }
 }
-/*@Composable
+@Composable
 fun RootBlockedLoginScreen() {
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -180,4 +180,3 @@ fun RootBlockedLoginScreen() {
         }
     }
 }
-*/

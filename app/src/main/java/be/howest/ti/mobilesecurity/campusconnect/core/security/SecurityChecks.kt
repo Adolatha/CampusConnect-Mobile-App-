@@ -1,4 +1,4 @@
-/* package be.howest.ti.mobilesecurity.campusconnect.core.security
+package be.howest.ti.mobilesecurity.campusconnect.core.security
 
 import java.io.File
 
@@ -72,15 +72,4 @@ object SecurityChecks {
         return !isDeviceRooted()
     }
 
-    /**
-     * Human-readable security status message.
-     */
-    fun getSecurityStatusMessage(): String {
-        return if (isDeviceRooted()) {
-            "Device is rooted - functionality restricted"
-        } else {
-            "Device integrity verified"
-        }
-    }
 }
-*/
