@@ -58,7 +58,7 @@ object NetworkModule {
      *
      * The API runs on port 5000 with version prefix /api/v1/
      */
-    private const val BASE_URL = "http://localhost:5000/api/v1/"
+    private const val BASE_URL = "http://10.0.2.2:5000/api/v1/"
     @Provides
     @Singleton
     fun provideMoshi(): Moshi {

@@ -225,10 +225,11 @@ The root detection logic is intentionally incomplete. More advanced checks
 
 
 ## Link to Panopto video
-https://
+https://howest.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=fa271aac-3836-4200-8953-b3d7014d4fab&start=0
+(The video is lacking frida demo)
 
 ## Repositories
 - Code
-  - [Link to repository]
+  - [https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect]
 - APK
-  - [Link to repository]
+  - [https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect-apk]
