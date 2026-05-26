@@ -222,14 +222,3 @@ The root detection logic is intentionally incomplete. More advanced checks
 * Runtime instrumentation tools such as Frida can override the detection logic
 * 
 * Decompiled and recompiled APKs can remove the checks entirely
-
-
-## Link to Panopto video
-https://howest.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=fa271aac-3836-4200-8953-b3d7014d4fab&start=0
-(The video is lacking frida demo)
-
-## Repositories
-- Code
-  - [https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect]
-- APK
-  - [https://gitlab.ti.howest.be/ti/2025-2026/s3/mobilesecurity/students/group-34/campusconnect-apk]
